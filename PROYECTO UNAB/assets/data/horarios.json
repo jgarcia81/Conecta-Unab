@@ -1,0 +1,22 @@
+{
+    "calculo": [
+        {"dia": "Lunes", "hora": "10:00 - 12:00", "salon": "A-201"},
+        {"dia": "Miércoles", "hora": "08:00 - 10:00", "salon": "B-105"}
+    ],
+    "mecanica": [
+        {"dia": "Martes", "hora": "14:00 - 16:00", "salon": "C-302"},
+        {"dia": "Jueves", "hora": "16:00 - 18:00", "salon": "C-302"}
+    ],
+    "programacion": [
+        {"dia": "Lunes", "hora": "14:00 - 16:00", "salon": "D-405"},
+        {"dia": "Viernes", "hora": "10:00 - 12:00", "salon": "D-405"}
+    ],
+    "interfaz_de_usuario": [
+        {"dia": "Martes", "hora": "10:00 - 12:00", "salon": "A-205"},
+        {"dia": "Jueves", "hora": "08:00 - 10:00", "salon": "B-101"}
+    ],
+    "catedra_unab": [
+        {"dia": "Miércoles", "hora": "16:00 - 17:00", "salon": "F-501"},
+        {"dia": "Viernes", "hora": "14:00 - 15:00", "salon": "F-501"}
+    ]
+}

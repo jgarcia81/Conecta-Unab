@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="es">
+<head>
+    <link rel="icon" type="image/png" href="assets/cropped-favicon-naranja-32x32.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Home - Conecta Unab</title>
+    
+    <!-- Carga de Bootstrap y Estilos Personalizados -->
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <!-- Fuente Montserrat de Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,700,700i,600,600i&amp;display=swap">
+    <!-- Estilos adicionales (presumiblemente del template Clean Blog) -->
+    <link rel="stylesheet" href="assets/css/baguetteBox.min.css">
+    <link rel="stylesheet" href="assets/css/vanilla-zoom.min.css">
+    
+    <style>
+        /* Definir el color principal de la UNAB (Morado) para usarlo fácilmente */
+        :root {
+            --unab-purple: rgba(162, 9, 255, 0.85);
+            --unab-dark: rgba(120, 7, 190, 1);
+        }
+
+        /* Ajustes para el botón en la sección HERO */
+        .clean-hero .btn-outline-light {
+            border-color: var(--unab-purple) !important;
+            color: white !important; 
+            background-color: var(--unab-purple);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .clean-hero .btn-outline-light:hover {
+            background-color: var(--unab-dark);
+            border-color: var(--unab-dark) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Estilo para los títulos y elementos principales */
+        .block-heading h2, .navbar-brand.logo, .col-md-6 h3 {
+            color: var(--unab-purple) !important;
+        }
+        
+        /* Estilo para el botón de inscripción en el modal */
+        .btn-inscribirse {
+            background-color: var(--unab-dark);
+            color: white;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn-inscribirse:hover {
+            background-color: var(--unab-purple);
+            color: white;
+        }
+
+        /* Estilo para las tarjetas de evento dentro del modal */
+        .event-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(162, 9, 255, 0.1); /* Sombra morada suave */
+            background-color: #ffffff;
+            transition: transform 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(162, 9, 255, 0.2);
+        }
+        
+        /* Ajuste para las imágenes del carrusel */
+        .carousel-item img {
+            object-fit: cover; /* Asegura que la imagen cubra el área sin distorsionarse */
+            height: 500px; /* Altura fija para el carrusel en escritorio */
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        /* Altura responsiva para el carrusel en móvil */
+        @media (max-width: 768px) {
+            .carousel-item img {
+                height: 300px; 
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg fixed-top bg-body clean-navbar">
+    <div class="container">
+        <a class="navbar-brand logo" href="index.html" style="color: rgba(162, 9, 255, 0.85);">Conecta Unab</a>
+        <button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navcol-1">
+            <span class="visually-hidden">Toggle navigation</span>
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navcol-1">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">INICIO</a></li>
+                <li class="nav-item"><a class="nav-link" href="features.html">UNIVERSO UNAB</a></li>
+                <li class="nav-item"><a class="nav-link" href="pricing.html">RESERVAS</a></li>
+                <li class="nav-item"><a class="nav-link" href="about-us.html">PROFESORES</a></li>
+                
+                <li class="nav-item"><a class="nav-link" href="contact-us-1.html" id="logout-button">CERRAR SESIÓN</a></li>
+                
+            </ul>
+        </div>
+    </div>
+</nav>
+    <main class="page">
+        <!-- SECCIÓN HERO (BANNER PRINCIPAL) -->
+        <section class="clean-block clean-hero" style="background-image: url(&quot;assets/img/tech/image4.jpg&quot;);color: rgba(162, 9, 255, 0.85);">
+            <div class="text">
+                <h2>Eventos UNAB</h2>
+                <p>Revisa los ultimos eventos disponibles de la UNAB y mantente actualizado. ¡Te esperamos!&nbsp;</p>
+                <button class="btn btn-outline-light btn-lg" 
+                        type="button" 
+                        data-bs-toggle="modal" 
+                        data-bs-target="#eventosModal">
+                    Eventos
+                </button>
+            </div>
+        </section>
+        
+<section class="clean-block clean-info dark">
+    <div class="container">
+        <div class="block-heading" style="color: var(--unab-purple);">
+            <h2 style="color: var(--unab-purple);">Perfil de usuario</h2>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <img class="img-thumbnail" src="https://placehold.co/456x308/A209FF/FFFFFF?text=Foto+Perfil" onerror="this.onerror=null;this.src='assets/img/scenery/image5.jpg';" width="456" height="308">
+            </div>
+            <!-- INICIO: Perfil de usuario con horas libres añadidas -->
+            <div class="col-md-6" style="border-color: var(--unab-purple);">
+                
+                <h3 style="color: var(--unab-purple);" id="user-profile-name">NOMBRE COMPLETO DEL ESTUDIANTE</h3>
+                
+                <div>
+                    <p style="font-size: 20px;">
+                        Grado: <span id="user-profile-degree">Ingeniería de Sistemas</span><br>
+                        Semestre: <span id="user-profile-semester">Segundo semestre</span><br>
+                        
+                        Correo: <span id="user-profile-email">Cargando...</span><br>
+                        
+                        Matricula: <span id="user-profile-enrollment">2025-2</span><br>
+                        
+                        <!-- ⭐ NUEVO ELEMENTO AÑADIDO: Horas Libres ⭐ -->
+                        <span style="font-weight: bold; color: var(--unab-dark);">
+                            Horas Libres: <span id="user-free-hours">Calculando...</span>
+                        </span>
+                        <!-- ⭐ FIN NUEVO ELEMENTO ⭐ -->
+                    </p>
+                </div>
+                <button class="btn btn-outline-primary btn-lg" 
+                        type="button"
+                        data-bs-toggle="modal" 
+                        data-bs-target="#horarioModal" 
+                        style="color: var(--unab-purple);border-color: var(--unab-purple);">
+                    VER HORARIO Y HORAS LIBRES
+                </button>
+            </div>
+            <!-- FIN: Perfil de usuario con horas libres añadidas -->
+        </div>
+    </div>
+</section>
+        
+        <!-- SECCIÓN CARRUSEL (SLIDER) CORREGIDA -->
+        <section class="clean-block slider dark">
+            <div class="container">
+                <div class="block-heading">
+                    <h2 style="color: var(--unab-purple);">CAMPUS EL JARDIN</h2>
+                </div>
+                <div class="carousel slide" data-bs-ride="carousel" id="carousel-1">
+                    <div class="carousel-inner">
+                        <!-- Se asume que Eljardin1.jpeg, ElJardin2.png, Eljardin3.jpeg están en assets/img/ -->
+                        <div class="carousel-item active"><img class="w-100 d-block" src="assets/img/Eljardin1.jpeg" alt="Campus Image 1"></div>
+                        <div class="carousel-item"><img class="w-100 d-block" src="assets/img/ElJardin2.png" alt="Campus Image 2"></div>
+                        <div class="carousel-item"><img class="w-100 d-block" src="assets/img/Eljardin3.jpeg" alt="Campus Image 3"></div>
+                    </div>
+                    <!-- Controles de navegación -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carousel-1" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carousel-1" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                    <!-- Indicadores -->
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carousel-1" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carousel-1" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#carousel-1" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="clean-block"></section>
+    </main>
+    
+    <!-- FOOTER -->
+    <footer class="page-footer dark">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-3">
+                    <h5>Get started</h5>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Sign up</a></li>
+                        <li><a href="#">Downloads</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-3">
+                    <h5>About us</h5>
+                    <ul>
+                        <li><a href="#">Company Information</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-3">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Help desk</a></li>
+                        <li><a href="#">Forums</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-3">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2025 Copyright Text</p>
+        </div>
+    </footer>
+<div class="modal fade" id="eventosModal" tabindex="-1" aria-labelledby="eventosModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title" id="eventosModalLabel" style="color: var(--unab-dark);">PRÓXIMOS EVENTOS UNAB</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                
+                <div id="inscripcion-message-box" class="alert d-none" role="alert" style="background-color: #e6f7e9; border-color: #c9e9cf; color: #1c7430;">
+                    ¡Ya te inscribiste!
+                </div>
+
+                <div class="event-card">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <h5>UNABFEST 2025</h5>
+                            <p class="text-muted mb-1">Gran festival de música, arte y emprendimiento.</p>
+                            <small class="text-secondary">📅 Fecha: 15 de Noviembre | 📍 Lugar: Campus Central</small>
+                        </div>
+                        <div class="col-4 text-end">
+                            <button class="btn btn-inscribirse btn-sm inscribir-btn" data-event="UNABFEST">Inscribirse</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <h5>Feria ULIBRO</h5>
+                            <p class="text-muted mb-1">Encuentro anual con escritores y editoriales de la región.</p>
+                            <small class="text-secondary">📅 Fecha: 2 al 6 de Octubre | 📍 Lugar: Auditorio Mayor</small>
+                        </div>
+                        <div class="col-4 text-end">
+                            <button class="btn btn-inscribirse btn-sm inscribir-btn" data-event="ULIBRO">Inscribirse</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <h5>Semana de la Ingeniería</h5>
+                            <p class="text-muted mb-1">Talleres y conferencias sobre las últimas tendencias tecnológicas.</p>
+                            <small class="text-secondary">📅 Fecha: 20 al 24 de Septiembre | 📍 Lugar: Edificio C</small>
+                        </div>
+                        <div class="col-4 text-end">
+                            <button class="btn btn-inscribirse btn-sm inscribir-btn" data-event="INGENIERIA">Inscribirse</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <h5>Torneo Interfacultades</h5>
+                            <p class="text-muted mb-1">Competencia de fútbol sala y baloncesto entre facultades.</p>
+                            <small class="text-secondary">📅 Fecha: Todo el Mes de Noviembre | 📍 Lugar: Canchas UNAB</small>
+                        </div>
+                        <div class="col-4 text-end">
+                            <button class="btn btn-inscribirse btn-sm inscribir-btn" data-event="DEPORTES">Inscribirse</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="mt-4 mb-3" style="color: var(--unab-dark);">Tareas disponibles 📚</h5>
+
+                <div class="event-card border-warning border-2" style="background-color: #fff8e1;">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <h5 class="text-warning">Taller Cálculo Multivariado</h5>
+                            <p class="text-muted mb-1">Capítulo 3: Derivadas parciales y vectores.</p>
+                            <small class="text-secondary">⚠️ **Fecha Límite:** Martes 18 de Noviembre | **Materia:** Cálculo Multivariado</small>
+                        </div>
+                        <div class="col-4 text-end">
+                            <button class="btn btn-warning btn-sm" disabled>Pendiente</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card border-info border-2" style="background-color: #e1f5fe;">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <h5 class="text-info">Ejercicios de Java</h5>
+                            <p class="text-muted mb-1">Ejercicio práctico sobre Herencia y Polimorfismo.</p>
+                            <small class="text-secondary">📅 **Fecha Límite:** Viernes 21 de Noviembre | **Materia:** Programación Avanzada</small>
+                        </div>
+                        <div class="col-4 text-end">
+                            <button class="btn btn-info btn-sm" disabled>Pendiente</button>
+                        </div>
+                    </div>
+                </div>
+                </div> <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="horarioModal" tabindex="-1" aria-labelledby="horarioModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title" id="horarioModalLabel" style="color: var(--unab-dark);">Mi Horario Semanal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6 class="text-center mb-4 text-muted">Este horario se carga desde la selección que realizaste en UNIVERSO UNAB.</h6>
+                <div id="finalScheduleContainer" class="p-3 border rounded">
+                    <p class="text-secondary text-center">Cargando horario...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- FIN DEL MODAL DE EVENTOS -->
+
+    <!-- SCRIPTS DE JAVASCRIPT (Bootstrap Bundle es necesario para el Modal y Carrusel) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts locales del usuario (Si existen) -->
+    <script src="assets/js/bs-init.js"></script>
+    <script src="assets/js/baguetteBox.min.js"></script>
+    <script src="assets/js/vanilla-zoom.js"></script>
+    <script src="assets/js/theme.js"></script>
+    
+    <!-- LÓGICA DE JAVASCRIPT PERSONALIZADA PARA EL MODAL DE EVENTOS Y HORARIO -->
+    <script>
+// ----------------------------------------------------------------------
+// ⚡ LÓGICA DE SESIÓN (LOGIN/LOGOUT) Y CARGA DE DATOS DE USUARIO ⚡
+// ----------------------------------------------------------------------
+
+/**
+ * ⭐ FUNCIÓN DE CERRAR SESIÓN ⭐
+ * Limpia el localStorage y redirige.
+ */
+window.handleLogout = function() {
+    // Limpiar los datos de sesión
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('userName');
+    localStorage.removeItem('userSchedule'); // Limpia también el horario
+    
+    // Redirigir al usuario a la página de Login
+    window.location.href = 'contact-us-1.html';
+}
+
+/**
+ * Convierte el rango de tiempo 'HH:MM - HH:MM' a duración en horas.
+ * Asume rangos de hora completa (ej. 10:00 - 12:00 = 2 horas).
+ * @param {string} timeRange - El rango de tiempo (ej. "10:00 - 12:00")
+ * @returns {number} Duración en horas.
+ */
+function calculateDuration(timeRange) {
+    const [start, end] = timeRange.split(' - ');
+    const [startH] = start.split(':').map(Number);
+    const [endH] = end.split(':').map(Number);
+    // Simplemente resta las horas, asumiendo que solo se usan rangos de hora completa para el total.
+    return endH - startH;
+}
+
+/**
+ * Calcula el número total de horas de clase agendadas.
+ * @returns {number} El total de horas de clase.
+ */
+function calculateScheduledHours() {
+    const savedScheduleString = sessionStorage.getItem('userSchedule');
+    if (!savedScheduleString) {
+        return 0;
+    }
+
+    let savedSchedule;
+    try {
+        savedSchedule = JSON.parse(savedScheduleString);
+    } catch (e) {
+        console.error("Error al parsear el horario para calcular horas agendadas:", e);
+        return 0;
+    }
+
+    let totalScheduledHours = 0;
+    
+    // savedSchedule contiene las materias seleccionadas (ej: {calculo_multivariado: {detalle: {dia: "...", hora: "..."}}})
+    const scheduleKeys = Object.keys(savedSchedule);
+    
+    scheduleKeys.forEach(key => {
+        // Se asume que la estructura es {clave_materia: { detalle: { hora: "HH:MM - HH:MM" } } }
+        const timeRange = savedSchedule[key].detalle.hora;
+        totalScheduledHours += calculateDuration(timeRange);
+    });
+
+    return totalScheduledHours;
+}
+
+
+/**
+ * ⭐ FUNCIÓN PRINCIPAL PARA ACTUALIZAR LA VISTA ⭐
+ * Carga el nombre, correo y horas libres del usuario.
+ */
+function updateViewBasedOnAuth() {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const userName = localStorage.getItem('userName');
+    const userEmail = localStorage.getItem('userEmail');
+    
+    // Elementos del perfil de usuario en la sección central
+    const nameElement = document.getElementById('user-profile-name');
+    const emailElement = document.getElementById('user-profile-email');
+    const freeHoursElement = document.getElementById('user-free-hours'); // ⭐ Nuevo Elemento ⭐
+    
+    // Elemento que cambia en la barra de navegación (Navbar)
+    const navAuthItem = document.querySelector('#navcol-1 .navbar-nav li:last-child');
+    
+    // --- 1. PROTEGER PÁGINA: Si no está logueado, redirigir ---
+    if (!isLoggedIn) {
+        // Redirige al usuario si no hay sesión para proteger la página
+        window.location.href = 'contact-us-1.html';
+        return; 
+    }
+
+    // --- 2. USUARIO LOGUEADO: ACTUALIZAR PERFIL Y NAVBAR ---
+    if (isLoggedIn && userName && userEmail) {
+        
+        // a) Rellenar sección de Perfil (CURRÍCULO)
+        if (nameElement) nameElement.textContent = userName.toUpperCase();
+        if (emailElement) emailElement.textContent = userEmail;
+        
+        // b) Calcular y mostrar Horas Libres
+        const totalHours = 70; // 5 días * 14 horas/día (7:00 a 21:00)
+        const scheduledHours = calculateScheduledHours();
+        const freeHours = totalHours - scheduledHours;
+        
+        if (freeHoursElement) {
+            freeHoursElement.textContent = `${freeHours}/${totalHours} horas`;
+            
+            // Estilizar el número si es 0 (Sin horario) o si hay pocas horas libres
+            if (scheduledHours === 0) {
+                 freeHoursElement.style.color = 'var(--unab-purple)';
+            } else if (freeHours < 10 && freeHours > 0) {
+                 freeHoursElement.style.color = 'red';
+            } else {
+                 freeHoursElement.style.color = 'var(--unab-dark)'; // Revertir al color principal
+            }
+        }
+        
+        // c) Actualizar NAVBAR: Mostrar Menú de Perfil
+        if (navAuthItem) {
+            navAuthItem.innerHTML = `
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdownProfile" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: var(--unab-purple); font-weight: bold;">
+                        ${userName.split(' ')[0].toUpperCase()} 
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownProfile">
+                        <li><a class="dropdown-item" href="#">Mi Perfil / Curriculo</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="handleLogout()">Cerrar Sesión</a></li>
+                    </ul>
+                </li>
+            `;
+        }
+    }
+}
+
+// ⭐ EJECUTAR AL CARGAR LA PÁGINA (Asegura la carga del perfil y la protección de la ruta) ⭐
+document.addEventListener('DOMContentLoaded', updateViewBasedOnAuth);
+
+
+// ----------------------------------------------------------------------
+// 🔄 LÓGICA DEL MODAL DE EVENTOS Y TAREAS 🔄
+// ----------------------------------------------------------------------
+document.addEventListener('DOMContentLoaded', function() {
+    const inscripcionMessageBox = document.getElementById('inscripcion-message-box');
+    const inscribirseButtons = document.querySelectorAll('.inscribir-btn');
+    
+    // Función para manejar el clic en el botón de inscripción
+    function handleInscribirClick(event) {
+        const button = event.currentTarget;
+        const eventName = button.getAttribute('data-event');
+
+        // 1. Mostrar el mensaje de confirmación
+        inscripcionMessageBox.innerHTML = `✅ ¡Te has inscrito a ${eventName}! Revisa tu correo UNAB para más detalles.`;
+        inscripcionMessageBox.classList.remove('d-none');
+        
+        // 2. Deshabilitar el botón y cambiar su texto
+        button.disabled = true;
+        button.textContent = 'Inscrito';
+        button.classList.remove('btn-inscribirse');
+        button.classList.add('btn-success');
+        
+        // 3. Ocultar el mensaje después de 4 segundos
+        setTimeout(() => {
+            inscripcionMessageBox.classList.add('d-none');
+        }, 4000);
+    }
+
+    // 4. Adjuntar el evento a todos los botones de inscripción
+    inscribirseButtons.forEach(button => {
+        button.addEventListener('click', handleInscribirClick);
+    });
+    
+    // 5. Resetear el modal cuando se cierre
+    const eventosModal = document.getElementById('eventosModal');
+    if (eventosModal) {
+        eventosModal.addEventListener('hidden.bs.modal', function () {
+            // Ocultar mensaje de inscripción al cerrar
+            inscripcionMessageBox.classList.add('d-none');
+            
+            // Reactivar todos los botones
+            document.querySelectorAll('.inscribir-btn').forEach(button => {
+                button.disabled = false;
+                button.textContent = 'Inscribirse';
+                button.classList.remove('btn-success');
+                button.classList.add('btn-inscribirse');
+            });
+        });
+    }
+});
+
+
+// ----------------------------------------------------------------------
+// 📚 LÓGICA DEL MODAL DE HORARIO 📚
+// ----------------------------------------------------------------------
+
+// --- DATOS DE REFERENCIA (DEBEN COINCIDIR CON features.html para que el renderizado funcione) ---
+const horariosData = {
+    "calculo_multivariado": [
+        {"dia": "Lunes", "hora": "10:00 - 12:00", "salon": "A-201"},
+        {"dia": "Miércoles", "hora": "08:00 - 10:00", "salon": "B-105"}
+    ],
+    "mecanica_de_fluidos": [
+        {"dia": "Martes", "hora": "14:00 - 16:00", "salon": "C-302"},
+        {"dia": "Jueves", "hora": "16:00 - 18:00", "salon": "C-302"}
+    ],
+    "programacion_avanzada": [
+        {"dia": "Lunes", "hora": "14:00 - 16:00", "salon": "D-405"},
+        {"dia": "Viernes", "hora": "10:00 - 12:00", "salon": "D-405"}
+    ],
+    "interfaz_de_usuario": [
+        {"dia": "Martes", "hora": "10:00 - 12:00", "salon": "A-205"},
+        {"dia": "Jueves", "hora": "08:00 - 10:00", "salon": "B-101"}
+    ],
+    "catedra_unab": [
+        {"dia": "Miércoles", "hora": "16:00 - 17:00", "salon": "F-501"},
+        {"dia": "Viernes", "hora": "14:00 - 15:00", "salon": "F-501"}
+    ]
+};
+
+/**
+ * Recupera el horario del usuario de sessionStorage y lo convierte en HTML.
+ * @returns {string} Código HTML de la tabla del horario seleccionado.
+ */
+function renderFinalSchedule() {
+    // 1. Recuperar el horario guardado.
+    const savedScheduleString = sessionStorage.getItem('userSchedule');
+    if (!savedScheduleString) {
+        return '<div class="alert alert-warning text-center" role="alert">⚠️ Aún no has guardado un horario personal. Ve a **UNIVERSO UNAB** y haz clic en Guardar Horario.</div>';
+    }
+
+    let savedSchedule;
+    try {
+        savedSchedule = JSON.parse(savedScheduleString);
+    } catch (e) {
+        return '<div class="alert alert-danger text-center" role="alert">❌ Error al cargar el horario guardado.</div>';
+    }
+    
+    const scheduleKeys = Object.keys(savedSchedule);
+    if (scheduleKeys.length === 0) {
+        return '<div class="alert alert-info text-center" role="alert">ℹ️ No hay clases seleccionadas en tu horario.</div>';
+    }
+
+    // 2. Construir la tabla
+    let tableHTML = `
+        <div class="table-responsive">
+            <table class="table table-sm table-striped table-bordered align-middle">
+                <thead style="background-color: #f0f0f5;">
+                    <tr>
+                        <th class="text-center" style="color: var(--unab-purple);">Materia</th>
+                        <th class="text-center" style="color: var(--unab-purple);">Día</th>
+                        <th class="text-center" style="color: var(--unab-purple);">Hora</th>
+                        <th class="text-center" style="color: var(--unab-purple);">Salón</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+    
+    // Mapear los datos de 'userSchedule' para obtener el detalle
+    const scheduleDetails = scheduleKeys.map(key => ({
+        nombre: key.replace(/_/g, ' ').toUpperCase(),
+        detalle: savedSchedule[key].detalle
+    }));
+
+    // 3. Ordenar las clases por día y hora
+    const daysOrder = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
+    const sortedSchedule = scheduleDetails.sort((a, b) => {
+        // Ordenar primero por día
+        const dayA = daysOrder.indexOf(a.detalle.dia);
+        const dayB = daysOrder.indexOf(b.detalle.dia);
+        if (dayA !== dayB) {
+            return dayA - dayB;
+        }
+        // Si el día es el mismo, ordenar por hora
+        return a.detalle.hora.localeCompare(b.detalle.hora);
+    });
+
+    // 4. Llenar la tabla
+    sortedSchedule.forEach(item => {
+        tableHTML += `
+            <tr>
+                <td><strong>${item.nombre}</strong></td>
+                <td class="text-center">${item.detalle.dia}</td>
+                <td class="text-center">${item.detalle.hora}</td>
+                <td class="text-center">${item.detalle.salon}</td>
+            </tr>
+        `;
+    });
+
+    tableHTML += `
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    return tableHTML;
+}
+
+// 5. Inicializar la carga del horario al abrir el modal
+const horarioModalEl = document.getElementById('horarioModal');
+if (horarioModalEl) {
+    horarioModalEl.addEventListener('show.bs.modal', function () {
+        const scheduleContainer = document.getElementById('finalScheduleContainer');
+        if (scheduleContainer) {
+            scheduleContainer.innerHTML = renderFinalSchedule();
+        }
+    });
+}
+// FIN DE LA LÓGICA DEL MODAL DE HORARIO
+</script>
+</body>
+</html>

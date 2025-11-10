@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+<head>
+    <link rel="icon" type="image/png" href="assets/cropped-favicon-naranja-32x32.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Pricing - Brand</title>
+    <!-- MANTENIENDO TODOS LOS ENLACES ORIGINALES -->
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,400i,700,700i,600,600i&amp;display=swap">
+    <link rel="stylesheet" href="assets/css/aos.min.css">
+    <link rel="stylesheet" href="assets/css/baguetteBox.min.css">
+    <link rel="stylesheet" href="assets/css/vanilla-zoom.min.css">
+
+    <!-- Estilos mínimos para el modal y horario -->
+    <style>
+        .modal-custom-backdrop {
+            /* Asegura que el modal esté por encima de todo */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1050; /* Z-index alto para cubrir la página */
+        }
+        .clean-block.clean-pricing .clean-pricing-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+        }
+        /* Color principal de la UNAB para resaltar elementos */
+        .color-unab {
+            color: rgba(162, 9, 255, 1);
+        }
+        .bg-unab-light {
+             background-color: #f7e6ff; /* Un lila muy suave */
+        }
+        .border-unab {
+             border-color: rgba(162, 9, 255, 0.4) !important;
+        }
+        
+        /* Asegura que el contenedor de la tarjeta use el color UNAB y el borde sea visible */
+        .clean-pricing-item-unab {
+            border: 2px solid rgba(162, 9, 255, 1) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- ESTRUCTURA NAVBAR ORIGINAL - SIN CAMBIOS -->
+<nav class="navbar navbar-expand-lg fixed-top bg-body clean-navbar">
+    <div class="container">
+        <a class="navbar-brand logo" href="index.html" style="color: rgba(162, 9, 255, 0.85);">Conecta Unab</a>
+        <button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navcol-1">
+            <span class="visually-hidden">Toggle navigation</span>
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navcol-1">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">INICIO</a></li>
+                <li class="nav-item"><a class="nav-link" href="features.html">UNIVERSO UNAB</a></li>
+                <li class="nav-item"><a class="nav-link" href="pricing.html">RESERVAS</a></li>
+                <li class="nav-item"><a class="nav-link" href="about-us.html">PROFESORES</a></li>
+                
+                <li class="nav-item"><a class="nav-link" href="contact-us-1.html" id="logout-button">CERRAR SESIÓN</a></li>
+                
+            </ul>
+        </div>
+    </div>
+</nav>
+    
+    <main class="page">
+        <section class="clean-block clean-pricing dark">
+            <div class="container">
+                <div class="block-heading">
+                    <h2 style="color: rgba(162, 9, 255, 1);">RESERVAS</h2>
+                    <!-- Texto de introducción añadido para la funcionalidad -->
+                    <p>Selecciona el espacio que deseas reservar. Horario de atención: 8:00 AM a 8:00 PM.</p>
+                </div>
+                
+                <!-- CONTENEDORES DE RESERVA ORIGINALES -->
+                <div class="row justify-content-center">
+                    
+                    <!-- GIMNASIO -->
+                    <div class="col-md-5 col-lg-4">
+                        <!-- ESTILO EN LÍNEA CORREGIDO: ahora usa la clase clean-pricing-item-unab o un estilo limpio -->
+                        <div class="clean-pricing-item clean-pricing-item-unab">
+                            <div class="heading"><h3>GIMNASIO</h3></div>
+                            <div class="features">
+                                <h4><span class="feature"></span><span></span></h4>
+                                <h4><span class="feature"></span><span></span></h4>
+                                <!-- Imagen original, solo se añade un estilo de altura fija para que se vea bien -->
+                                <img src="assets/img/Gimnasio.jpg" style="height: 250px;width: 100%; object-fit: cover;" width="290" height="250">
+                                <h4><span></span><span class="feature"></span></h4>
+                            </div>
+                            <div class="price"><h4></h4></div>
+                            <!-- BOTÓN MODIFICADO PARA LLAMAR A LA FUNCIÓN -->
+                            <button class="btn btn-outline-primary d-block w-100" type="button" 
+                                onclick="openReservaModal('GIMNASIO')"
+                                style="border-color: rgba(162, 9, 255, 1);color: rgba(162, 9, 255, 1);">RESERVAR</button>
+                        </div>
+                    </div>
+                    
+                    <!-- CANCHAS -->
+                    <div class="col-md-5 col-lg-4">
+                        <!-- ESTILO EN LÍNEA CORREGIDO: ahora usa la clase clean-pricing-item-unab o un estilo limpio -->
+                        <div class="clean-pricing-item clean-pricing-item-unab">
+                            <div class="heading"><h3>CANCHAS</h3></div>
+                            <div data-aos="fade" class="features">
+                                <h4><span class="feature"></span><span></span></h4>
+                                <h4><span class="feature"></span><span></span></h4>
+                                <!-- Imagen original, solo se añade un estilo de altura fija para que se vea bien -->
+                                <img class="img-fluid" width="612" height="408" src="assets/img/Deportes.jpg" style="height: 250px;width: 100%; object-fit: cover;">
+                                <h4></h4>
+                            </div>
+                            <div class="price"><h4></h4></div>
+                            <!-- BOTÓN MODIFICADO PARA LLAMAR A LA FUNCIÓN -->
+                            <button class="btn btn-primary d-block w-100" type="button" 
+                                onclick="openReservaModal('CANCHAS')"
+                                style="background: rgba(162, 9, 255, 1);border-color: rgba(162, 9, 255, 1);">RESERVAR</button>
+                        </div>
+                    </div>
+                    
+                    <!-- BIBLIOTECA -->
+                    <div class="col-md-5 col-lg-4">
+                        <!-- ESTILO EN LÍNEA CORREGIDO: ahora usa la clase clean-pricing-item-unab o un estilo limpio -->
+                        <div class="clean-pricing-item clean-pricing-item-unab">
+                            <div class="heading"><h3>BIBLIOTECA</h3></div>
+                            <div class="features">
+                                <h4><span class="feature"></span><span></span></h4>
+                                <h4><span class="feature"></span><span></span></h4>
+                                <h4>
+                                    <!-- Imagen original, solo se añade un estilo de altura fija para que se vea bien -->
+                                    <img class="img-fluid" width="1000" height="667" src="assets/img/Biblioteca.jpg" style="height: 250px;width: 100%; object-fit: cover;">
+                                </h4>
+                            </div>
+                            <div class="price"><h4></h4></div>
+                            <!-- BOTÓN MODIFICADO PARA LLAMAR A LA FUNCIÓN -->
+                            <button class="btn btn-outline-primary d-block w-100" type="button" 
+                                onclick="openReservaModal('BIBLIOTECA')"
+                                style="color: rgba(162, 9, 255, 1);border-color: rgba(162, 9, 255, 1);">RESERVAR</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NUEVO: SECCIÓN DE HORARIO PERSONAL -->
+                <div class="row justify-content-center mt-5">
+                    <div class="col-12 col-lg-10">
+                        <h3 class="text-center mb-3 color-unab">Tu Horario de Reservas Activas</h3>
+                        <div id="horarioDisplayContainer" class="p-4 rounded-3 shadow-sm bg-unab-light border border-unab">
+                            <div class="text-center text-secondary">Cargando tus reservas...</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    
+    <!-- FOOTER ORIGINAL - SIN CAMBIOS -->
+    <footer class="page-footer dark">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-3">
+                    <h5>Get started</h5>
+                    <ul><li><a href="#">Home</a></li><li><a href="#">Sign up</a></li><li><a href="#">Downloads</a></li></ul>
+                </div>
+                <div class="col-sm-3">
+                    <h5>About us</h5>
+                    <ul><li><a href="#">Company Information</a></li><li><a href="#">Contact us</a></li><li><a href="#">Reviews</a></li></ul>
+                </div>
+                <div class="col-sm-3">
+                    <h5>Support</h5>
+                    <ul><li><a href="#">FAQ</a></li><li><a href="#">Help desk</a></li><li><a href="#">Forums</a></li></ul>
+                </div>
+                <div class="col-sm-3">
+                    <h5>Legal</h5>
+                    <ul><li><a href="#">Terms of Service</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Privacy Policy</a></li></ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright"><p>© 2025 Copyright Text</p></div>
+    </footer>
+    
+    <!-- NUEVO: Modal de Reserva (Oculto por defecto) -->
+    <div id="reservaModal" class="modal-custom-backdrop" style="display: none;">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content rounded-4 shadow-lg">
+                <!-- Header -->
+                <div class="modal-header">
+                    <h5 id="reservaModalTitle" class="modal-title color-unab">Reservar Espacio</h5>
+                    <button type="button" class="btn-close" aria-label="Close" onclick="document.getElementById('reservaModal').style.display='none'"></button>
+                </div>
+                <!-- Body -->
+                <div class="modal-body">
+                    <div id="reservaAlertContainer" class="mb-3">
+                        <!-- Las alertas se insertan aquí -->
+                    </div>
+                    
+                    <form id="reservaForm" onsubmit="event.preventDefault(); realizarReserva();">
+                        <input type="hidden" id="reservaTipoItem">
+                        
+                        <div class="mb-3">
+                            <label for="reservaHoraInicio" class="form-label">Hora de Inicio:</label>
+                            <select id="reservaHoraInicio" class="form-select">
+                                <!-- Opciones cargadas por JS -->
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="reservaDuracion" class="form-label">Duración (horas):</label>
+                            <select id="reservaDuracion" class="form-select">
+                                <option value="1">1 hora</option>
+                                <option value="2">2 horas</option>
+                            </select>
+                            <div class="form-text">Duración máxima: 2 horas.</div>
+                        </div>
+                    </form>
+                </div>
+                <!-- Footer -->
+                <div class="modal-footer">
+                    <button type="button" id="btnCancelarReserva" onclick="cancelarReserva(currentItemType)" class="btn btn-danger me-auto" style="display: none;">
+                        Cancelar Reserva
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('reservaModal').style.display='none'">
+                        Cerrar
+                    </button>
+                    <button type="submit" id="btnConfirmarReserva" form="reservaForm" class="btn btn-primary" style="background: rgba(162, 9, 255, 1); border-color: rgba(162, 9, 255, 1);">
+                        Confirmar Reserva
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SCRIPTS ORIGINALES -->
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/aos.min.js"></script>
+    <script src="assets/js/bs-init.js"></script>
+    <script src="assets/js/baguetteBox.min.js"></script>
+    <script src="assets/js/vanilla-zoom.js"></script>
+    <script src="assets/js/theme.js"></script>
+    
+    <!-- NUEVO: Lógica JavaScript para las Reservas (USANDO LOCALSTORAGE) -->
+    <script>
+        // La variable que guardará el tipo de lugar que se está reservando (GIMNASIO, CANCHAS, BIBLIOTECA)
+        let currentItemType = '';
+        
+        // --- UTILIDADES DE LOCALSTORAGE ---
+
+        /**
+         * Intenta recuperar todas las reservas del localStorage.
+         * @returns {Array<Object>} Lista de reservas activas.
+         */
+        function getActiveReservations() {
+            // Claves donde se guardan las reservas
+            const reservationKeys = ['reserva_GIMNASIO', 'reserva_CANCHAS', 'reserva_BIBLIOTECA'];
+            const activeReservations = [];
+
+            reservationKeys.forEach(key => {
+                const stored = localStorage.getItem(key);
+                if (stored) {
+                    try {
+                        const reserva = JSON.parse(stored);
+                        const tipo = key.replace('reserva_', ''); // Extraer el tipo (GIMNASIO, etc.)
+                        
+                        // Validamos que la reserva tenga los campos mínimos necesarios
+                        if (reserva && reserva.horaInicio !== undefined && reserva.duracion !== undefined) {
+                            reserva.tipo = tipo; 
+                            activeReservations.push(reserva);
+                        } else {
+                            localStorage.removeItem(key); 
+                        }
+                    } catch (e) {
+                        console.error(`Error al parsear reserva para ${key}:`, e);
+                        localStorage.removeItem(key); 
+                    }
+                }
+            });
+
+            return activeReservations;
+        }
+
+        /**
+         * Guarda la reserva en localStorage.
+         * @param {string} itemType - El tipo de lugar.
+         * @param {Object} data - Los datos de la reserva (horaInicio, duracion).
+         */
+        function saveReservation(itemType, data) {
+            try {
+                localStorage.setItem(`reserva_${itemType}`, JSON.stringify(data));
+                mostrarHorario(); 
+                return true;
+            } catch (e) {
+                console.error("Error al guardar en localStorage:", e);
+                return false;
+            }
+        }
+
+        /**
+         * Elimina una reserva de localStorage.
+         * @param {string} itemType - El tipo de lugar.
+         */
+        function deleteReservation(itemType) {
+            localStorage.removeItem(`reserva_${itemType}`);
+            mostrarHorario();
+        }
+
+        // --- FUNCIONES DE UI ---
+
+        /**
+         * Muestra un mensaje de alerta (éxito o error) en el modal de reserva.
+         * @param {string} message - El texto del mensaje.
+         * @param {string} type - Tipo de alerta ('success', 'danger', 'info').
+         */
+        function showAlert(message, type) {
+            const container = document.getElementById('reservaAlertContainer');
+            // Mapeo a clases de Bootstrap
+            const colorMap = {
+                'success': 'alert-success',
+                'danger': 'alert-danger',
+                'info': 'alert-info'
+            };
+
+            if (container) {
+                container.innerHTML = `
+                    <div class="alert ${colorMap[type]}" role="alert">
+                        ${message}
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * Convierte un número de hora militar (8 a 20) a formato AM/PM.
+         * @param {number} hour - La hora en formato 24h.
+         * @returns {string} La hora en formato 12h.
+         */
+        function formatHour(hour) {
+            const h = parseInt(hour, 10);
+            // El horario de cierre es a las 8:00 PM (hora 20).
+            if (isNaN(h) || h < 8 || h > 20) return 'Hora inválida'; 
+            
+            // Si es exactamente el límite de finalización (8 PM)
+            if (h === 20) return '8:00 PM'; 
+            
+            // Horas AM/PM
+            if (h === 12) return '12:00 PM';
+            if (h > 12) return `${h - 12}:00 PM`;
+            return `${h}:00 AM`;
+        }
+
+        /**
+         * Carga y muestra las reservas activas del usuario en la página principal.
+         */
+        function mostrarHorario() {
+            const container = document.getElementById('horarioDisplayContainer');
+            const activeReservations = getActiveReservations();
+            let htmlContent = '';
+
+            if (!container) return;
+
+            if (activeReservations.length === 0) {
+                htmlContent = `<div class="p-4 text-center text-secondary">
+                    No tienes reservas activas. ¡Selecciona un espacio para crear una!
+                </div>`;
+            } else {
+                htmlContent = `<ul class="list-group">`;
+                
+                // Ordenar por hora de inicio
+                activeReservations.sort((a, b) => a.horaInicio - b.horaInicio); 
+
+                activeReservations.forEach(reserva => {
+                    const duracion = parseInt(reserva.duracion) || 1; 
+                    const horaFin = parseInt(reserva.horaInicio) + duracion;
+                    
+                    // Clases Bootstrap para diferenciar
+                    let colorClass = 'list-group-item-light';
+                    if (reserva.tipo === 'GIMNASIO') colorClass = 'list-group-item-info';
+                    else if (reserva.tipo === 'CANCHAS') colorClass = 'list-group-item-success';
+                    else if (reserva.tipo === 'BIBLIOTECA') colorClass = 'list-group-item-warning';
+
+                    const itemHtml = `<li class="list-group-item ${colorClass} d-flex justify-content-between align-items-center">
+                        <strong class="h6 mb-0">${reserva.tipo}</strong>
+                        <span class="text-muted">
+                            ${formatHour(reserva.horaInicio)} - ${formatHour(horaFin)} 
+                            <span class="badge text-bg-secondary">${duracion} hora${duracion > 1 ? 's' : ''}</span>
+                        </span>
+                    </li>`;
+                    htmlContent += itemHtml;
+                });
+
+                htmlContent += `</ul>`;
+            }
+            
+            container.innerHTML = htmlContent;
+        }
+
+        /**
+         * Llena dinámicamente el selector de horas (8 AM a 7 PM).
+         */
+        function populateHours() {
+            const select = document.getElementById('reservaHoraInicio');
+            if (!select) return; 
+            
+            select.innerHTML = ''; 
+            const maxStartTime = 19; // 7 PM es la última hora de inicio para terminar a las 8 PM con 1 hora de duración
+
+            for (let h = 8; h <= maxStartTime; h++) {
+                const option = document.createElement('option');
+                option.value = h;
+                option.textContent = formatHour(h);
+                select.appendChild(option);
+            }
+        }
+
+        /**
+         * Inicializa y muestra el modal de reserva, verificando si ya existe una reserva.
+         * @param {string} itemType - El tipo de lugar (GIMNASIO, CANCHAS, BIBLIOTECA).
+         */
+        window.openReservaModal = function(itemType) {
+            currentItemType = itemType;
+            const modal = document.getElementById('reservaModal');
+            const modalTitle = document.getElementById('reservaModalTitle');
+            const reservaTipoItem = document.getElementById('reservaTipoItem');
+            const reservaAlertContainer = document.getElementById('reservaAlertContainer');
+            const btnConfirmar = document.getElementById('btnConfirmarReserva');
+            const btnCancelar = document.getElementById('btnCancelarReserva');
+            const form = document.getElementById('reservaForm');
+
+            if (!modal || !modalTitle) return;
+
+            modal.style.display = 'flex'; 
+
+            modalTitle.textContent = `Reservar ${itemType}`;
+            reservaTipoItem.value = itemType;
+            reservaAlertContainer.innerHTML = ''; 
+
+            const storedReservation = localStorage.getItem(`reserva_${itemType}`);
+            let reserva = null;
+
+            if (storedReservation) {
+                try {
+                    reserva = JSON.parse(storedReservation);
+                } catch (e) {
+                    localStorage.removeItem(`reserva_${itemType}`);
+                    reserva = null; 
+                }
+            }
+
+            if (reserva) {
+                const duracion = parseInt(reserva.duracion) || 1;
+                const horaFin = parseInt(reserva.horaInicio) + duracion;
+
+                showAlert(`¡Ya tienes una reserva activa para ${itemType}! Horario: ${formatHour(reserva.horaInicio)} - ${formatHour(horaFin)} (${duracion} hora${duracion > 1 ? 's' : ''}).`, 'info');
+                
+                // Desactivar campos y botones de reserva, mostrar botón de cancelar
+                form.style.pointerEvents = 'none';
+                form.style.opacity = 0.5;
+                btnConfirmar.style.display = 'none';
+                btnCancelar.style.display = 'block';
+
+            } else {
+                // Habilitar la acción de reserva
+                form.style.pointerEvents = 'auto';
+                form.style.opacity = 1;
+                btnConfirmar.style.display = 'block';
+                btnCancelar.style.display = 'none';
+                
+                // Llenar las horas 
+                populateHours();
+            }
+        }
+
+
+        /**
+         * Maneja la lógica de validación y guarda la reserva en localStorage.
+         */
+        window.realizarReserva = function() {
+            const horaInicioElement = document.getElementById('reservaHoraInicio');
+            const duracionElement = document.getElementById('reservaDuracion');
+            const itemType = currentItemType; 
+
+            if (!horaInicioElement || !duracionElement) return;
+            
+            const horaInicio = parseInt(horaInicioElement.value, 10);
+            const duracion = parseInt(duracionElement.value, 10);
+            
+            if (isNaN(horaInicio) || isNaN(duracion) || duracion <= 0) {
+                showAlert("Error de datos: Por favor, selecciona una hora y duración válida.", 'danger');
+                return;
+            }
+
+            // Validación de Horario Final (Debe terminar antes o a las 8 PM)
+            const horaFin = horaInicio + duracion;
+            if (horaFin > 20) { 
+                showAlert(`Error: La reserva terminaría después de las 8:00 PM (${formatHour(horaFin)}). Por favor, ajusta la hora/duración.`, 'danger');
+                return;
+            }
+
+            const reservaData = {
+                horaInicio: horaInicio,
+                duracion: duracion,
+                timestamp: new Date().getTime()
+            };
+
+            const success = saveReservation(itemType, reservaData);
+
+            if (success) {
+                showAlert(`¡Reservaste ${itemType} correctamente! Horario: ${formatHour(horaInicio)} - ${formatHour(horaFin)}.`, 'success');
+                
+                // Actualizar UI del modal para reflejar el éxito
+                document.getElementById('reservaForm').style.pointerEvents = 'none';
+                document.getElementById('reservaForm').style.opacity = 0.5;
+                document.getElementById('btnConfirmarReserva').style.display = 'none';
+                document.getElementById('btnCancelarReserva').style.display = 'block';
+
+            } else {
+                showAlert("Hubo un error al guardar la reserva.", 'danger');
+            }
+        }
+
+        /**
+         * Cancela la reserva y actualiza la UI.
+         * @param {string} itemType - El tipo de lugar.
+         */
+        window.cancelarReserva = function(itemType) {
+            deleteReservation(itemType);
+            showAlert(`La reserva para ${itemType} ha sido cancelada.`, 'info');
+
+            // Actualizar UI del modal
+            document.getElementById('reservaForm').style.pointerEvents = 'auto';
+            document.getElementById('reservaForm').style.opacity = 1;
+            document.getElementById('btnConfirmarReserva').style.display = 'block';
+            document.getElementById('btnCancelarReserva').style.display = 'none';
+
+            // Volver a cargar las opciones de hora 
+            populateHours();
+        }
+
+        // Inicializar el horario al cargar la página
+        document.addEventListener('DOMContentLoaded', mostrarHorario);
+    </script>
+</body>
+</html>

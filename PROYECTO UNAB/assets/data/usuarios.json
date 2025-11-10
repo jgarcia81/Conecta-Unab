@@ -1,0 +1,31 @@
+{
+  "usuarioGlobal": {
+    "nombre": "Rectoría UNAB - Administrador",
+    "email": "rectoria@unab.edu.co",
+    "password": "admin",
+    "isAdmin": true
+  },
+  "usuariosRegistrados": [
+    {
+      "nombre": "Sofía Valentina Ramírez",
+      "email": "svramirez@unab.edu.co",
+      "password": "123",
+      "isAdmin": false,
+      "registrationDate": "2025-11-08T23:06:00.000Z"
+    },
+    {
+      "nombre": "Javier Alejandro Mendoza",
+      "email": "jamendoza@unab.edu.co",
+      "password": "456",
+      "isAdmin": false,
+      "registrationDate": "2025-11-08T23:07:00.000Z"
+    },
+    {
+      "nombre": "Laura Camila Torres",
+      "email": "lctorres@unab.edu.co",
+      "password": "789",
+      "isAdmin": false,
+      "registrationDate": "2025-11-08T23:08:00.000Z"
+    }
+  ]
+}
